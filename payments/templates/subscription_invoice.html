@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription Invoice - Valr Pro</title>
+    <style>
+        /* Base Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333333;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f9;
+        }
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Header */
+        .header {
+            background-color: #0b2a52;
+            padding: 30px;
+            text-align: center;
+        }
+        .header img {
+            max-height: 40px;
+            width: auto;
+        }
+
+        /* Body */
+        .content {
+            padding: 40px 30px;
+        }
+        h1 {
+            font-size: 24px;
+            color: #111111;
+            margin-top: 0;
+        }
+        p {
+            margin-bottom: 20px;
+            color: #555555;
+        }
+
+        /* Invoice Box */
+        .invoice-box {
+            background-color: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        .invoice-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #edf2f7;
+        }
+        .invoice-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+        .label {
+            font-weight: 600;
+            color: #718096;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+        }
+        .value {
+            font-weight: 500;
+            color: #2d3748;
+            text-align: right;
+        }
+        .total-amount {
+            font-size: 18px;
+            color: #1a1a1a;
+            font-weight: 700;
+        }
+
+        /* Info Box */
+        .info-box {
+            background-color: #eef2ff;
+            border-left: 4px solid #0b2a52;
+            padding: 14px;
+            border-radius: 4px;
+            margin-top: 18px;
+        }
+        .info-box p {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #1e3a5f;
+        }
+
+        /* Button */
+        .button-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .btn {
+            background-color: #0b2a52;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 6px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #f9fafb;
+            padding: 30px;
+            text-align: center;
+            font-size: 13px;
+            color: #a0aec0;
+            border-top: 1px solid #e5e7eb;
+        }
+        .footer a {
+            color: #0b2a52;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header with Logo -->
+        <!-- <div class="header">
+            <img src="{{ logo }}" alt="Valr Pro Logo" onerror="this.src='https://via.placeholder.com/150x40?text=Valr+Pro'">
+        </div> -->
+
+        <!-- Email Body -->
+        <div class="content">
+            <h1>Payment Successful ✓</h1>
+            <p>Hi {{ user_name }},</p>
+            <p>Thank you for your payment! Your subscription to <strong>{{ plan_name }}</strong> has been successfully activated. Below is a summary of your transaction details.</p>
+            
+            <div class="invoice-box">
+                <!-- <div class="invoice-row">
+                    <span class="label">Invoice Number</span>
+                    <span class="value">#{{ invoice_number }}</span>
+                </div> -->
+                <div class="invoice-row">
+                    <span class="label">Plan Name</span>
+                    <span class="value">{{ plan_name }}</span>
+                </div>
+                <div class="invoice-row">
+                    <span class="label">Amount Paid</span>
+                    <span class="value total-amount">{{ amount }} {{ currency }}</span>
+                </div>
+                <div class="invoice-row">
+                    <span class="label">Billing Period</span>
+                    <span class="value">{{ start_date }} – {{ end_date }}</span>
+                </div>
+                <div class="invoice-row">
+                    <span class="label">Payment Status</span>
+                    <span class="value" style="color: #059669; font-weight: 700;">Paid ✓</span>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <p><strong>📌 Auto-Renewal Active:</strong> Your subscription will automatically renew on <strong>{{ end_date }}</strong>. You can manage or cancel anytime from your dashboard.</p>
+            </div>
+          <!-- 
+            <div class="button-container">
+                <a href="{{ invoice_pdf_url }}" class="btn">Download Invoice (PDF)</a>
+            </div> -->
+
+            <p>You can access your subscription settings and manage your account anytime through your dashboard.</p>
+
+            <p>If you have any questions regarding this charge, please don't hesitate to contact our team at <a href="mailto:{{ support_email }}">{{ support_email }}</a>.</p>
+            
+            <p>Regards,<br>VALRPRO</p>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>&copy; {{ year }} Valr Pro. All rights reserved.</p>
+            <p>Sent on {{ date }}</p>
+            <p>
+                <a href="https://valrpro.com/about_us">About Us</a> | 
+                <a href="https://valrpro.com/contact">Contact</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

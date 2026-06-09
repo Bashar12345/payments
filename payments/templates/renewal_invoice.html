@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Renewal Reminder - ParentBridge</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f7f9; margin: 0; }
+        .container { max-width: 600px; margin: 20px auto; background: #fff; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .header { background: #0b2a52; color: #fff; padding: 24px 0; text-align: center; }
+        .content { padding: 36px 30px; }
+        h1 { color: #0b2a52; }
+        .invoice-box { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 6px; padding: 20px; margin: 25px 0; }
+        .invoice-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #edf2f7; }
+        .invoice-row:last-child { border-bottom: none; }
+        .label { font-weight: 600; color: #718096; text-transform: uppercase; font-size: 11px; }
+        .value { font-weight: 500; color: #2d3748; text-align: right; }
+        .info-box { background: #eef2ff; border-left: 4px solid #0b2a52; padding: 14px; border-radius: 4px; margin-top: 18px; }
+        .footer { background: #f9fafb; padding: 24px; text-align: center; font-size: 13px; color: #a0aec0; border-top: 1px solid #e5e7eb; }
+        .footer a { color: #0b2a52; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Renewal Reminder</h1>
+        </div>
+        <div class="content">
+            <p>Hi {{ user_name }},</p>
+            <p>This is a friendly reminder that your subscription to <strong>{{ plan_name }}</strong> will renew soon. Please review your subscription details below.</p>
+            <div class="invoice-box">
+                <div class="invoice-row">
+                    <span class="label">Plan Name</span>
+                    <span class="value">{{ plan_name }}</span>
+                </div>
+                <div class="invoice-row">
+                    <span class="label">Renewal Date</span>
+                    <span class="value">{{ renewal_date }}</span>
+                </div>
+                <div class="invoice-row">
+                    <span class="label">Amount</span>
+                    <span class="value">{{ amount }} {{ currency }}</span>
+                </div>
+            </div>
+            <div class="info-box">
+                <p>Your subscription will auto-renew unless cancelled before the renewal date. You can manage your subscription from your dashboard.</p>
+            </div>
+            <p>If you have any questions, contact us at <a href="mailto:{{ support_email }}">{{ support_email }}</a>.</p>
+            <p>Regards,<br>ParentBridge Team</p>
+        </div>
+        <div class="footer">
+            <p>&copy; {{ year }} ParentBridge. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>
